@@ -15,7 +15,7 @@ A reference sandbox for running agent-generated code and tool calls. It applies 
 
 ## Status
 
-These configurations pass boxcheck at 96/100 (the two remaining low findings are base images pinned by tag rather than digest; pin digests for your architecture). **They have been linted but not yet run end to end.** Before relying on them, bring the stack up and confirm the three checks below. The Squid image in particular may need its writable paths or UID adjusted for your base image.
+These configurations pass boxcheck at 96/100 (the two remaining low findings are base images pinned by tag rather than digest; pin digests for your architecture). The **Compose stack has been run end to end**: allowlisted egress works, other domains are refused and there is no route around the proxy. The **Kubernetes manifests have only been linted**, so verify them on your cluster before relying on them.
 
 ## Try it
 
