@@ -1,0 +1,49 @@
+# One sandbox per task. Create it from your orchestrator, delete it when the task ends.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sandbox
+  namespace: agent-sandbox
+  labels:
+    app: sandbox
+spec:
+  # Requires a gVisor (or Kata) RuntimeClass on the cluster. Remove only if the
+  # code being run is fully trusted.
+  runtimeClassName: gvisor
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  restartPolicy: Never
+  activeDeadlineSeconds: 1800
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: sandbox
+      image: registry.example.com/agent-sandbox:0.1.0
+      env:
+        - name: HTTPS_PROXY
+          value: http://egress-proxy.agent-sandbox.svc:3128
+        - name: HTTP_PROXY
+          value: http://egress-proxy.agent-sandbox.svc:3128
+        - name: HOME
+          value: /tmp
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]
+      resources:
+        requests: { cpu: 250m, memory: 256Mi }
+        limits: { cpu: "1", memory: 1Gi, ephemeral-storage: 1Gi }
+      volumeMounts:
+        - { name: workspace, mountPath: /workspace }
+        - { name: tmp, mountPath: /tmp }
+  volumes:
+    - name: workspace
+      emptyDir: { sizeLimit: 1Gi }
+    - name: tmp
+      emptyDir: { sizeLimit: 256Mi }

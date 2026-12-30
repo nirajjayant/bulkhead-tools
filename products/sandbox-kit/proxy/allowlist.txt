@@ -1,0 +1,6 @@
+# One domain per line. A leading dot matches subdomains.
+# Keep this list as short as the agent's job allows.
+pypi.org
+files.pythonhosted.org
+# .your-model-provider.example
+# api.your-internal-tool.example

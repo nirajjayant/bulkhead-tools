@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulkhead — Contained, cost-efficient AI agents in production</title>
+  <meta name="description" content="Independent engineering practice for teams shipping AI agents: hardened execution sandboxes and lower cost per task. Fixed-scope audits and implementation sprints.">
+  <meta property="og:title" content="Bulkhead — Contained, cost-efficient AI agents">
+  <meta property="og:description" content="Hardened agent sandboxes and lower cost per task. Fixed-scope audits and implementation sprints.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Bulkhead</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#tools">Free tools</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary" href="#book" data-cfg-href="bookingUrl">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label">Agent runtime engineering</p>
+        <h1>Agents that stay <em>in the box</em> and <em>on budget</em>.</h1>
+        <p class="lede">Your agent runs code, calls tools and spends money on every step. I harden the sandbox it runs in and cut what each task costs, in fixed-scope engagements with a written report at the end.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#book" data-cfg-href="bookingUrl">Book a 30-minute review</a>
+          <a class="btn" href="#tools">Try the free tools</a>
+        </div>
+        <ul class="hero-points">
+          <li>Fixed price, fixed scope, two-week turnaround on audits</li>
+          <li>Vendor-neutral: any cloud, any model provider</li>
+          <li>You keep every config, script and dashboard</li>
+        </ul>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Example boxcheck output: a compose file scoring 0 out of 100 with critical findings for a privileged container and a mounted Docker socket.">
+        <div class="terminal-bar">boxcheck ./deploy</div>
+<pre><span class="t-dim">$</span> boxcheck ./deploy
+
+<span class="t-crit">[CRITICAL]</span> CP001  Container runs privileged
+<span class="t-crit">[CRITICAL]</span> CP002  Docker socket is mounted into
+                 the container
+<span class="t-high">[HIGH    ]</span> CP003  Container shares the host
+                 network namespace
+<span class="t-high">[HIGH    ]</span> CP013  Secret-looking literal in
+                 environment: GITHUB_TOKEN
+<span class="t-med">[MEDIUM  ]</span> CP008  No resource limits for:
+                 memory, cpu, pids
+<span class="t-dim">            … 6 more</span>
+
+Containment score: <span class="t-crit">0/100 (grade F)</span>
+
+<span class="t-dim">$</span> boxcheck ./sandbox-kit
+Containment score: <span class="t-ok">96/100 (grade A)</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="problems">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Why teams call</p>
+        <h2>The demo worked. Production is asking harder questions.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="problem">
+          <h3>"Where does the code your agent writes actually run?"</h3>
+          <p class="muted">An enterprise buyer's security review lands, and the honest answer is a container with root, the default network and your cloud credentials in its environment.</p>
+        </div>
+        <div class="problem">
+          <h3>"Why did the model bill triple last month?"</h3>
+          <p class="muted">Every step resends the whole context to your most expensive model. Nobody can say what one completed task costs, so nobody can price the product.</p>
+        </div>
+        <div class="problem">
+          <h3>"Who owns this?"</h3>
+          <p class="muted">The platform team owns Kubernetes, the product team owns prompts, and the agent runtime in between belongs to whoever touched it last.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Services</p>
+        <h2>Three fixed-scope offers. No open-ended retainers to start.</h2>
+        <p class="lede">Start with an audit. If the findings are worth fixing, the sprint fixes them.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <p class="label">Audit · 2 weeks</p>
+          <h3>Sandbox Containment Audit</h3>
+          <p class="muted">A threat model and config review of where your agent executes code and tools.</p>
+          <ul>
+            <li>Isolation boundary: runtime, kernel, capabilities</li>
+            <li>Network egress and data exfiltration paths</li>
+            <li>Credential exposure and blast radius</li>
+            <li>Ranked findings with the exact fix for each</li>
+            <li>Answers you can paste into security questionnaires</li>
+          </ul>
+          <p class="price">from $6,000 fixed</p>
+        </article>
+        <article class="card">
+          <p class="label">Audit · 2 weeks</p>
+          <h3>Agent Cost Teardown</h3>
+          <p class="muted">A per-step cost model of your agent built from your own traces.</p>
+          <ul>
+            <li>Cost per completed task, by step and by model</li>
+            <li>Caching, routing, batching and context opportunities</li>
+            <li>Savings estimate for each, with the quality risk</li>
+            <li>An eval plan so cuts do not regress output</li>
+            <li>A cost dashboard spec your team can keep running</li>
+          </ul>
+          <p class="price">from $6,000 fixed</p>
+        </article>
+        <article class="card feature">
+          <p class="label">Build · 4 to 6 weeks</p>
+          <h3>Implementation Sprint</h3>
+          <p class="muted">I implement the top findings alongside your engineers and hand over everything.</p>
+          <ul>
+            <li>Hardened sandbox with allowlisted egress, deployed</li>
+            <li>Routing and caching changes behind evals</li>
+            <li>Policy checks wired into CI</li>
+            <li>Runbooks and a handover session</li>
+            <li>30 days of follow-up questions included</li>
+          </ul>
+          <p class="price">from $18,000 fixed</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Free tools</p>
+        <h2>See where you stand before you talk to anyone.</h2>
+        <p class="lede">Open source, no sign-up. Each one is the first hour of the matching audit.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <p class="label">CLI · Python</p>
+          <h3>boxcheck</h3>
+          <p class="muted">Points at your Dockerfiles, Compose files and Kubernetes manifests and scores how well they contain an agent. Runs in CI.</p>
+          <p class="mono small">pip install ./products/boxcheck<br>boxcheck ./deploy</p>
+          <a class="more" href="#" data-cfg-href="githubUrl">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <p class="label">Templates</p>
+          <h3>Agent Sandbox Starter Kit</h3>
+          <p class="muted">A hardened reference sandbox: non-root image, read-only filesystem, internal network, allowlisting egress proxy, and the Kubernetes equivalent.</p>
+          <p class="mono small">Scores 96/100 on boxcheck</p>
+          <a class="more" href="#" data-cfg-href="githubUrl">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <p class="label">Web calculator</p>
+          <h3>Agent Cost Calculator</h3>
+          <p class="muted">Enter your volumes and prices. See monthly spend, cost per task, and how much trimming, routing, caching and batching would each take off.</p>
+          <p class="mono small">Runs in your browser; nothing is sent anywhere</p>
+          <a class="more" href="calculator.html">Open the calculator →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Process</p>
+        <h2>How an engagement runs.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Review call</h3><p class="muted">30 minutes. You describe the agent and what is worrying you. I tell you whether an audit would help.</p></div>
+        <div class="step"><h3>Scope</h3><p class="muted">A one-page statement of work with a fixed price, read-only access requirements and a delivery date.</p></div>
+        <div class="step"><h3>Audit</h3><p class="muted">Two weeks, working asynchronously from your configs and traces, with one midpoint check-in.</p></div>
+        <div class="step"><h3>Readout</h3><p class="muted">A written report and a live walkthrough. You can fix it yourselves or book a sprint.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="about">
+    <div class="wrap grid-2">
+      <div class="section-head" style="margin-bottom:0">
+        <p class="label">About</p>
+        <h2>One engineer, not an agency.</h2>
+      </div>
+      <div style="display:grid;gap:14px">
+        <p><strong data-cfg-text="founderName">[Your name]</strong></p>
+        <p class="muted" data-cfg-text="founderBio">[Bio]</p>
+        <p class="muted">Bulkhead is deliberately small. You work with the person doing the work, capacity is limited to a few engagements at a time, and everything built for you is yours to keep.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">FAQ</p>
+        <h2>Common questions.</h2>
+      </div>
+      <details>
+        <summary>What access do you need?</summary>
+        <p>For audits: read-only access to deployment configs and a sample of agent traces or usage logs. No production credentials and no customer data. Everything is covered by an NDA before any access is granted.</p>
+      </details>
+      <details>
+        <summary>Which stacks do you work with?</summary>
+        <p>Containers and Kubernetes on any major cloud, microVM and gVisor-style sandboxes, and any model provider or self-hosted model. Recommendations are vendor-neutral and I take no referral fees.</p>
+      </details>
+      <details>
+        <summary>Will cutting cost hurt quality?</summary>
+        <p>It can, which is why every cost recommendation ships with an eval to detect regressions. If you have no evals yet, building a small one is the first deliverable.</p>
+      </details>
+      <details>
+        <summary>Can you guarantee a saving or a security outcome?</summary>
+        <p>No. The audit gives you measured numbers from your own traces and a ranked list of findings. What you get from acting on them depends on your workload, and the report says so plainly.</p>
+      </details>
+      <details>
+        <summary>How quickly can you start?</summary>
+        <p>Usually within two to three weeks. Engagements run asynchronously with scheduled calls, so availability is stated up front in the statement of work.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta" id="book">
+    <div class="wrap" style="display:grid;gap:22px;max-width:760px">
+      <p class="label">Next step</p>
+      <h2>Thirty minutes, no pitch deck.</h2>
+      <p class="lede">Bring an architecture diagram or a boxcheck report. You will leave with the two or three things I would look at first, whether or not we work together.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#" data-cfg-href="bookingUrl">Book a review call</a>
+        <a class="btn" href="#" data-cfg-href="contactEmail">Email instead</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year></span> Bulkhead. An independent practice, not affiliated with or endorsed by any employer or vendor.</span>
+    <span><a href="calculator.html">Cost calculator</a> · <a href="#" data-cfg-href="githubUrl">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+</body>
+</html>

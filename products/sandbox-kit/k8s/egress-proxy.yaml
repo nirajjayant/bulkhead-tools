@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: egress-proxy
+  namespace: agent-sandbox
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: egress-proxy }
+  template:
+    metadata:
+      labels: { app: egress-proxy }
+    spec:
+      # The proxy runs first-party code only; drop runtimeClassName if you prefer the default runtime.
+      runtimeClassName: gvisor
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        # Must match the squid UID/GID in your proxy image (check with: id squid).
+        runAsUser: 31
+        runAsGroup: 31
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: squid
+          image: registry.example.com/egress-proxy:0.1.0
+          ports:
+            - containerPort: 3128
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+          volumeMounts:
+            - { name: scratch, mountPath: /var/cache/squid }
+            - { name: logs, mountPath: /var/log/squid }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: scratch
+          emptyDir: {}
+        - name: logs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: egress-proxy
+  namespace: agent-sandbox
+spec:
+  selector: { app: egress-proxy }
+  ports:
+    - port: 3128
+      targetPort: 3128

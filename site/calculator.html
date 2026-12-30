@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Cost Calculator — Bulkhead</title>
+  <meta name="description" content="Estimate what your AI agent costs per task and per month, and how much context trimming, model routing, prompt caching and batching would save.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bulkhead</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="btn primary" href="index.html#book" data-cfg-href="bookingUrl">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Free tool</p>
+        <h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">Agent Cost Calculator</h1>
+        <p class="lede">What one task costs, what a month costs, and what four standard levers would take off. Everything runs in your browser.</p>
+      </div>
+
+      <form class="calc" id="calc" autocomplete="off">
+        <div>
+          <fieldset>
+            <legend>Workload</legend>
+            <div class="fields">
+              <label class="field">Tasks per month<input type="number" name="tasksPerMonth" min="0" step="1" value="50000"></label>
+              <label class="field">Model calls per task<input type="number" name="callsPerTask" min="0" step="1" value="12"></label>
+              <label class="field">Input tokens per call<input type="number" name="inputTokens" min="0" step="100" value="9000"></label>
+              <label class="field">Output tokens per call<input type="number" name="outputTokens" min="0" step="50" value="600"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Prices (USD per million tokens)</legend>
+            <div class="fields">
+              <label class="field">Main model, input<input type="number" name="priceIn" min="0" step="0.01" value="3"></label>
+              <label class="field">Main model, output<input type="number" name="priceOut" min="0" step="0.01" value="15"></label>
+              <label class="field">Small model, input<input type="number" name="smallPriceIn" min="0" step="0.01" value="0.3"></label>
+              <label class="field">Small model, output<input type="number" name="smallPriceOut" min="0" step="0.01" value="1.5"></label>
+            </div>
+            <p class="note" style="margin-top:12px">These are placeholder prices. Replace them with the current rates from your provider's pricing page.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Levers</legend>
+            <div class="fields">
+              <label class="field">Context you could trim (%)<input type="number" name="trimShare" data-pct min="0" max="100" step="1" value="20"></label>
+              <label class="field">Calls a small model could handle (%)<input type="number" name="routeShare" data-pct min="0" max="100" step="1" value="40"></label>
+              <label class="field">Input that repeats and could be cached (%)<input type="number" name="cacheShare" data-pct min="0" max="100" step="1" value="60"></label>
+              <label class="field">Cached-read price (% of input price)<input type="number" name="cacheReadMultiplier" data-pct min="0" max="100" step="1" value="10"></label>
+              <label class="field">Calls that can wait for batch (%)<input type="number" name="batchShare" data-pct min="0" max="100" step="1" value="10"></label>
+              <label class="field">Batch discount (%)<input type="number" name="batchDiscount" data-pct min="0" max="100" step="1" value="50"></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div>
+            <p class="label">Monthly spend today</p>
+            <p class="big" id="out-baseline">$0</p>
+          </div>
+          <div>
+            <p class="label">With all four levers</p>
+            <p class="big save" id="out-optimized">$0</p>
+            <div class="bar" style="margin-top:12px" aria-hidden="true"><i id="out-bar" style="width:100%"></i></div>
+          </div>
+          <div>
+            <div class="kv"><span>Estimated saving</span><span id="out-saving">$0 (0%)</span></div>
+            <div class="kv"><span>Cost per task, today</span><span id="out-pt-base">$0</span></div>
+            <div class="kv"><span>Cost per task, optimized</span><span id="out-pt-opt">$0</span></div>
+            <div id="out-levers"></div>
+          </div>
+          <a class="btn primary" href="index.html#book" data-cfg-href="bookingUrl">Get these numbers from your real traces</a>
+          <button class="btn" type="button" id="copy">Copy summary</button>
+        </aside>
+      </form>
+
+      <div style="display:grid;gap:10px;margin-top:36px">
+        <h3>How the estimate works</h3>
+        <p class="note">Baseline = tasks × calls × (input tokens × input price + output tokens × output price). Levers are applied in order: trimming shrinks input tokens; routing sends a share of calls to the small model; caching bills the repeated share of input at the cached-read price; batching discounts a share of calls. Each lever's saving is measured after the ones before it, so the four add up to the total.</p>
+        <p class="note">What it leaves out: cache-write surcharges, retries, tool and infrastructure cost, reasoning tokens billed as output, and any quality loss from routing or trimming. Treat the result as an upper-bound sketch, not a quote. Real numbers come from your traces.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year></span> Bulkhead. An independent practice, not affiliated with or endorsed by any employer or vendor.</span>
+    <span><a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="calc-core.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>

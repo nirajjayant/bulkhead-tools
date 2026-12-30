@@ -1,0 +1,48 @@
+# Hardened agent sandbox for local and single-host use.
+#   sandbox      -> only on an internal network, no direct route to the internet
+#   egress-proxy -> the single exit, allowlist in proxy/allowlist.txt
+services:
+  sandbox:
+    build: .
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    volumes:
+      - workspace:/workspace
+    networks: [sandbox-net]
+    depends_on: [egress-proxy]
+
+  egress-proxy:
+    build: ./proxy
+    user: squid
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    tmpfs:
+      - /tmp
+      - /var/cache/squid
+      - /var/log/squid
+      - /run
+    networks: [sandbox-net, egress-net]
+    labels:
+      # This service is the egress gateway, so it must reach the internet.
+      boxcheck.ignore: "CP012"
+
+networks:
+  sandbox-net:
+    internal: true
+  egress-net: {}
+
+volumes:
+  workspace: {}

@@ -1,0 +1,6 @@
+FROM python:latest
+ENV OPENAI_API_KEY=sk-not-a-real-key
+RUN apt-get update && apt-get install -y sudo curl \
+    && curl -fsSL https://example.com/install.sh | sh
+ADD https://example.com/tool.tar.gz /opt/
+CMD ["python", "agent.py"]

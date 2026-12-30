@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: agent
+  namespace: agents
+spec:
+  hostNetwork: true
+  containers:
+    - name: runner
+      image: agent:dev
+      securityContext:
+        privileged: true
+      env:
+        - name: DB_PASSWORD
+          value: hunter2
+      volumeMounts:
+        - { name: sock, mountPath: /var/run/docker.sock }
+  volumes:
+    - name: sock
+      hostPath: { path: /var/run/docker.sock }
